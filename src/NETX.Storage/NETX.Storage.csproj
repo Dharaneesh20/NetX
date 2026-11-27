@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NETX.Contracts\NETX.Contracts.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.5" />
+    <!-- Pin SQLitePCLRaw to patched version to avoid GHSA-2m69-gcr7-jv3q -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.11" />
+    <PackageReference Include="Dapper" Version="2.1.66" />
+  </ItemGroup>
+</Project>

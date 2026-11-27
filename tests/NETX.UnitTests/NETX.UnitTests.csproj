@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <Platforms>x64;AnyCPU</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NETX.Contracts\NETX.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\NETX.Storage\NETX.Storage.csproj" />
+    <ProjectReference Include="..\..\src\NETX.Network\NETX.Network.csproj" />
+    <ProjectReference Include="..\..\src\NETX.ApplicationDiscovery\NETX.ApplicationDiscovery.csproj" />
+    <ProjectReference Include="..\..\src\NETX.Routing\NETX.Routing.csproj" />
+  </ItemGroup>
+</Project>

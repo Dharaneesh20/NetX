@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="NETX.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NETX.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/>
+                <ResourceDictionary Source="Themes/Brushes.xaml"/>
+                <ResourceDictionary Source="Themes/Typography.xaml"/>
+                <ResourceDictionary Source="Themes/Controls.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!-- Value Converters -->
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"
+                xmlns:converters="using:NETX.App.Converters"/>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"
+                xmlns:converters="using:NETX.App.Converters"/>
+            <converters:InvertBoolConverter x:Key="InvertBoolConverter"
+                xmlns:converters="using:NETX.App.Converters"/>
+            <converters:SpeedConverter x:Key="SpeedConverter"
+                xmlns:converters="using:NETX.App.Converters"/>
+            <converters:LatencyConverter x:Key="LatencyConverter"
+                xmlns:converters="using:NETX.App.Converters"/>
+            <converters:ActivePresetBorderConverter x:Key="ActivePresetBorderConverter"
+                xmlns:converters="using:NETX.App.Converters"/>
+            <converters:StringToImageSourceConverter x:Key="StringToImageSourceConverter"
+                xmlns:converters="using:NETX.App.Converters"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

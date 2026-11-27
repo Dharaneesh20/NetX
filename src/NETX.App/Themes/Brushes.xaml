@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         NETX – Fluent Design Brush Palette
+         Inspired by Windows 11 Start Menu and Settings app
+    ════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Brand colours -->
+    <Color x:Key="NETXAccentColor">#FF0078D4</Color>
+    <Color x:Key="NETXAccentLightColor">#FF1990E0</Color>
+    <Color x:Key="NETXAccentDarkColor">#FF005BA1</Color>
+
+    <!-- Status colours -->
+    <Color x:Key="ConnectedColor">#FF107C10</Color>
+    <Color x:Key="DisconnectedColor">#FFD13438</Color>
+    <Color x:Key="WarningColor">#FFFE6900</Color>
+
+    <!-- Surface -->
+    <SolidColorBrush x:Key="NETXAccentBrush" Color="{StaticResource NETXAccentColor}"/>
+    <SolidColorBrush x:Key="NETXAccentLightBrush" Color="{StaticResource NETXAccentLightColor}"/>
+    <SolidColorBrush x:Key="ConnectedBrush" Color="{StaticResource ConnectedColor}"/>
+    <SolidColorBrush x:Key="DisconnectedBrush" Color="{StaticResource DisconnectedColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+
+    <!-- Sidebar -->
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#CC1C1C1C"/>
+    <SolidColorBrush x:Key="SidebarItemHoverBrush" Color="#33FFFFFF"/>
+    <SolidColorBrush x:Key="SidebarItemActiveBrush" Color="#44FFFFFF"/>
+    <SolidColorBrush x:Key="SidebarItemActiveIndicatorBrush" Color="{StaticResource NETXAccentColor}"/>
+
+    <!-- Card -->
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#CC2C2C2C"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#28FFFFFF"/>
+    <SolidColorBrush x:Key="CardHoverBorderBrush" Color="#50FFFFFF"/>
+
+    <!-- Content area -->
+    <SolidColorBrush x:Key="ContentBackgroundBrush" Color="#B2141414"/>
+
+</ResourceDictionary>

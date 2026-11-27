@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="NETX.App.Views.PresetsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:NETX.Contracts.Models"
+    Background="Transparent">
+
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="24,16,24,16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Presets" FontSize="24" FontWeight="SemiBold"/>
+                <TextBlock Text="Save and switch between routing configurations"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <Button Content="Deactivate All" Command="{x:Bind ViewModel.DeactivateCommand}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Presets grid -->
+        <ScrollViewer Grid.Row="1" Padding="24,0,24,24">
+            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Presets, Mode=OneWay}">
+                <ItemsRepeater.Layout>
+                    <UniformGridLayout Orientation="Horizontal" MinItemWidth="300" MinItemHeight="180"
+                                       ItemsStretch="Fill" MinColumnSpacing="12" MinRowSpacing="12"/>
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="models:Preset">
+                        <Border Style="{StaticResource NetxCardStyle}"
+                                BorderBrush="{x:Bind IsActive, Converter={StaticResource ActivePresetBorderConverter}}"
+                                BorderThickness="2">
+                            <Grid RowSpacing="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Icon + name -->
+                                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{x:Bind IconGlyph, FallbackValue='📋'}" FontSize="24"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" FontSize="15"/>
+                                        <Border Background="{StaticResource NETXAccentBrush}" CornerRadius="4" Padding="4,1"
+                                                Visibility="{x:Bind IsBuiltIn, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                HorizontalAlignment="Left" Margin="0,2,0,0">
+                                            <TextBlock Text="Built-in" Foreground="White" FontSize="10"/>
+                                        </Border>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Description + rule count -->
+                                <StackPanel Grid.Row="1" Spacing="4">
+                                    <TextBlock Text="{x:Bind Description}" Style="{StaticResource CaptionStyle}"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Style="{StaticResource CaptionStyle}">
+                                        <Run Text="{x:Bind Rules.Count}"/> <Run Text="rules"/>
+                                    </TextBlock>
+                                    <TextBlock Text="ACTIVE" Foreground="{StaticResource ConnectedBrush}"
+                                               FontWeight="Bold" FontSize="11"
+                                               Visibility="{x:Bind IsActive, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                </StackPanel>
+
+                                <!-- Action buttons -->
+                                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+                                    <Button Content="Activate"
+                                            Tag="{x:Bind}"
+                                            Click="ActivatePreset_Click"
+                                            Style="{ThemeResource AccentButtonStyle}"
+                                            IsEnabled="{x:Bind IsActive, Converter={StaticResource InvertBoolConverter}}"/>
+                                    <Button Content="Duplicate"
+                                            Tag="{x:Bind}"
+                                            Click="DuplicatePreset_Click"/>
+                                    <Button Content="Delete"
+                                            Tag="{x:Bind}"
+                                            IsEnabled="{x:Bind IsBuiltIn, Converter={StaticResource InvertBoolConverter}}"
+                                            Click="DeletePreset_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </ScrollViewer>
+    </Grid>
+</Page>

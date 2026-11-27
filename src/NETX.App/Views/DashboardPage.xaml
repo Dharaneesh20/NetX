@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="NETX.App.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:NETX.Contracts.Models"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <ScrollViewer Padding="24,16">
+        <StackPanel Spacing="20">
+
+            <!-- Page header -->
+            <StackPanel>
+                <TextBlock Text="Dashboard" Style="{StaticResource TitleTextBlockStyle}" FontSize="24" FontWeight="SemiBold"/>
+                <TextBlock Text="Your network routing overview" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+                <TextBlock Text="{x:Bind ViewModel.ServiceStatusText, Mode=OneWay}" Style="{StaticResource CaptionStyle}" Margin="0,4,0,0"
+                           Foreground="{StaticResource NETXAccentBrush}"/>
+            </StackPanel>
+
+            <!-- Summary cards row -->
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Connected Networks -->
+                <Border Grid.Column="0" Style="{StaticResource NetxCardStyle}">
+                    <StackPanel>
+                        <FontIcon Glyph="&#xE968;" FontSize="24" Foreground="{StaticResource NETXAccentBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="{x:Bind ViewModel.ConnectedNetworks, Mode=OneWay}" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="Connected Networks" Style="{StaticResource CaptionStyle}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Total Apps -->
+                <Border Grid.Column="1" Style="{StaticResource NetxCardStyle}">
+                    <StackPanel>
+                        <FontIcon Glyph="&#xE71D;" FontSize="24" Foreground="{StaticResource NETXAccentBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="{x:Bind ViewModel.TotalApps, Mode=OneWay}" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="Total Apps" Style="{StaticResource CaptionStyle}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Assigned -->
+                <Border Grid.Column="2" Style="{StaticResource NetxCardStyle}">
+                    <StackPanel>
+                        <FontIcon Glyph="&#xE73E;" FontSize="24" Foreground="{StaticResource ConnectedBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="{x:Bind ViewModel.AssignedApps, Mode=OneWay}" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="Assigned" Style="{StaticResource CaptionStyle}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Unassigned -->
+                <Border Grid.Column="3" Style="{StaticResource NetxCardStyle}">
+                    <StackPanel>
+                        <FontIcon Glyph="&#xE783;" FontSize="24" Foreground="{StaticResource WarningBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="{x:Bind ViewModel.UnassignedApps, Mode=OneWay}" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="Unassigned" Style="{StaticResource CaptionStyle}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Active Preset Banner -->
+            <Border Style="{StaticResource NetxCardStyle}" Background="#CC1A3A5C" BorderBrush="#400078D4" Visibility="{x:Bind ViewModel.ActivePreset, Converter={StaticResource NullToVisibilityConverter}, Mode=OneWay}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Active Preset" Style="{StaticResource CaptionStyle}"/>
+                        <TextBlock Text="{x:Bind ViewModel.ActivePreset.Name, Mode=OneWay}"
+                                   FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                        <TextBlock Text="{x:Bind ViewModel.ActivePreset.Description, Mode=OneWay}"
+                                   Style="{StaticResource CaptionStyle}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <FontIcon Grid.Column="1" Glyph="&#xE73E;" FontSize="32" Foreground="{StaticResource NETXAccentBrush}"/>
+                </Grid>
+            </Border>
+
+            <!-- Network Adapters -->
+            <StackPanel>
+                <TextBlock Text="Network Interfaces" Style="{StaticResource SectionHeaderStyle}"/>
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Adapters, Mode=OneWay}">
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="models:NetworkInterface">
+                            <Border Style="{StaticResource NetxCardStyle}" Margin="0,0,0,8">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Network type icon -->
+                                    <Border Grid.Column="0" Width="44" Height="44" CornerRadius="10"
+                                            Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}">
+                                        <FontIcon Glyph="&#xE968;" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <!-- Info -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind DisplayName}" FontWeight="SemiBold" FontSize="14"/>
+                                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0">
+                                            <Ellipse Style="{StaticResource StatusDotStyle}" Fill="{StaticResource ConnectedBrush}"/>
+                                            <TextBlock Text="{x:Bind ConnectionStatus}" Style="{StaticResource CaptionStyle}"/>
+                                            <TextBlock Text="·" Style="{StaticResource CaptionStyle}"/>
+                                            <TextBlock Text="{x:Bind InterfaceType}" Style="{StaticResource CaptionStyle}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,2,0,0">
+                                            <FontIcon Glyph="&#xE968;" FontSize="10" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                            <TextBlock Style="{StaticResource CaptionStyle}" Text="{x:Bind PrimaryIPv4}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Upload speed -->
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <TextBlock Text="↑" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{x:Bind UploadSpeedBps, Converter={StaticResource SpeedConverter}}"
+                                                   FontWeight="SemiBold" FontSize="13"/>
+                                    </StackPanel>
+
+                                    <!-- Download speed -->
+                                    <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="12,0,0,0">
+                                        <TextBlock Text="↓" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{x:Bind DownloadSpeedBps, Converter={StaticResource SpeedConverter}}"
+                                                   FontWeight="SemiBold" FontSize="13"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </StackPanel>
+
+            <!-- Assigned Apps preview -->
+            <StackPanel>
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="App Assignments" Style="{StaticResource SectionHeaderStyle}" Margin="0"/>
+                    <HyperlinkButton Grid.Column="1" Content="View All →" Margin="0"/>
+                </Grid>
+                <Border Style="{StaticResource NetxCardStyle}" Padding="8">
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.AssignedAppEntries, Mode=OneWay}">
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="models:AppEntry">
+                                <Grid Padding="8,6" ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="32"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="28" Height="28" CornerRadius="6"
+                                            Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}">
+                                        <Grid>
+                                            <FontIcon Glyph="&#xE7EF;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <Image Source="{x:Bind CachedIconPath, Converter={StaticResource StringToImageSourceConverter}}"
+                                                   Width="22" Height="22" Stretch="Uniform"/>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Grid.Column="1" Text="{x:Bind DisplayName}" VerticalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Grid.Column="2" Text="{x:Bind AssignedInterfaceDisplayName}"
+                                               Style="{StaticResource CaptionStyle}" VerticalAlignment="Center"
+                                               Foreground="{StaticResource NETXAccentBrush}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

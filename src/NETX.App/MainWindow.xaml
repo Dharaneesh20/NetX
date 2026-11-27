@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="NETX.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:NETX.App"
+    mc:Ignorable="d">
+
+    <Grid Loaded="MainWindow_Loaded">
+        <NavigationView
+            x:Name="NavView"
+            PaneDisplayMode="Left"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            OpenPaneLength="240"
+            SelectionChanged="NavView_SelectionChanged">
+            <NavigationView.Resources>
+                <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#CC1C1C1C"/>
+                <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#CC1C1C1C"/>
+            </NavigationView.Resources>
+
+            <!-- Custom title bar area inside pane header -->
+            <NavigationView.PaneHeader>
+                <Grid x:Name="TitleBarArea" Height="48" Padding="16,0" Background="Transparent">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- NETX Logo -->
+                        <Border Width="28" Height="28" CornerRadius="6"
+                                Background="{StaticResource NETXAccentBrush}"
+                                Margin="0,0,10,0">
+                            <TextBlock Text="N" FontWeight="Bold" FontSize="16"
+                                       Foreground="White"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="NETX" FontWeight="SemiBold" FontSize="15"
+                                       Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
+                            <TextBlock Text="Network Router" FontSize="10"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </NavigationView.PaneHeader>
+
+            <!-- Navigation Items -->
+            <NavigationView.MenuItems>
+                <NavigationViewItem Tag="Dashboard" Content="Dashboard">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE80F;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Tag="Configuration" Content="Configuration">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Tag="Presets" Content="Presets">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE71D;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Tag="Monitoring" Content="Monitoring">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9D9;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem Tag="Settings" Content="Settings">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+
+            <!-- Main content frame -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <InfoBar x:Name="GlobalErrorBar"
+                         Grid.Row="0"
+                         Severity="Error"
+                         Title="NETX Notice"
+                         IsOpen="False"
+                         Margin="16,8,16,0"/>
+                <Frame x:Name="ContentFrame" Grid.Row="1"/>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>

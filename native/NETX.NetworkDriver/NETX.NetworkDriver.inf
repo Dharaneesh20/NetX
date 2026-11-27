@@ -1,0 +1,36 @@
+;
+; NETX.NetworkDriver.inf - WFP ALE Bind Redirect Callout Driver (Requires WDK build & EV/Attestation Signing)
+;
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = WFPCALLOUTS
+ClassGuid   = {57465043-616C-6C6F-7574-5F636C617373}
+Provider    = %ProviderName%
+DriverVer   = 11/27/2026,0.4.0.0
+CatalogFile = NETX.NetworkDriver.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[DefaultInstall.NTamd64]
+CopyFiles = DriverCopyFiles
+
+[DefaultInstall.NTamd64.Services]
+AddService = NetxNetworkDriver,,NetxServiceInstall
+
+[DriverCopyFiles]
+NETX.NetworkDriver.sys
+
+[NetxServiceInstall]
+DisplayName    = %ServiceName%
+Description    = %ServiceDesc%
+ServiceType    = 1 ; SERVICE_KERNEL_DRIVER
+StartType      = 3 ; SERVICE_DEMAND_START
+ErrorControl   = 1 ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\NETX.NetworkDriver.sys
+
+[Strings]
+ProviderName = "NETX Project"
+ServiceName  = "NETX Network Routing Driver"
+ServiceDesc  = "WFP ALE Bind Redirect Callout Driver for NETX"

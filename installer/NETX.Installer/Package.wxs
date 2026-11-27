@@ -1,0 +1,80 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="NETX Network Router"
+           Manufacturer="NETX Project"
+           Version="$(var.Version)"
+           UpgradeCode="8B4F7C12-3E21-4A90-B123-AA0000000001"
+           Scope="perMachine"
+           InstallerVersion="500">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of NETX is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="NETX">
+        <Directory Id="AppFolder" Name="App" />
+        <Directory Id="ServiceFolder" Name="Service" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="NETX" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="NETX Application and Service" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentGroupRef Id="ServiceFiles" />
+      <ComponentRef Id="ServiceRegistration" />
+      <ComponentRef Id="ApplicationShortcuts" />
+    </Feature>
+
+    <!-- Desktop UI Files (harvested via Files element in WiX v5+/v7) -->
+    <ComponentGroup Id="AppFiles" Directory="AppFolder">
+      <Files Include="$(var.AppPublishDir)\**" />
+    </ComponentGroup>
+
+    <!-- Background Service Files (excluding main exe which is registered below) -->
+    <ComponentGroup Id="ServiceFiles" Directory="ServiceFolder">
+      <Files Include="$(var.ServicePublishDir)\**">
+        <Exclude Files="$(var.ServicePublishDir)\NETX.Service.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Windows Service Registration & Clean Uninstall -->
+    <Component Id="ServiceRegistration" Directory="ServiceFolder" Guid="8B4F7C12-3E21-4A90-B123-AA0000000002">
+      <File Id="NetxServiceExe" Source="$(var.ServicePublishDir)\NETX.Service.exe" KeyPath="yes" />
+      <ServiceInstall Id="NetxServiceInstall"
+                      Name="NETXService"
+                      DisplayName="NETX Network Routing Service"
+                      Description="Privileged Windows Filtering Platform enforcement service for NETX."
+                      Type="ownProcess"
+                      Start="auto"
+                      Account="LocalSystem"
+                      ErrorControl="normal" />
+      <ServiceControl Id="NetxServiceControl"
+                      Name="NETXService"
+                      Start="install"
+                      Stop="both"
+                      Remove="uninstall"
+                      Wait="yes" />
+    </Component>
+
+    <!-- Start Menu & Desktop Shortcuts -->
+    <Component Id="ApplicationShortcuts" Directory="ApplicationProgramsFolder" Guid="8B4F7C12-3E21-4A90-B123-AA0000000003">
+      <Shortcut Id="StartMenuShortcut"
+                Name="NETX"
+                Description="Windows 11 Application-Level Network Router"
+                Target="[AppFolder]NETX.exe"
+                WorkingDirectory="AppFolder" />
+      <Shortcut Id="DesktopShortcut"
+                Directory="DesktopFolder"
+                Name="NETX"
+                Description="Windows 11 Application-Level Network Router"
+                Target="[AppFolder]NETX.exe"
+                WorkingDirectory="AppFolder" />
+      <RemoveFolder Id="CleanAppProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\NETX" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>

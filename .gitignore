@@ -1,0 +1,49 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+x64/
+x86/
+ARM64/
+Debug/
+Release/
+*.exe
+*.dll
+*.pdb
+*.sys
+*.msi
+*.zip
+*.sha256
+*.etl
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+
+# NuGet / Packages
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Test results & logs
+TestResults/
+*.trx
+*.coverage
+*.log
+
+# Local database & cache
+*.db
+*.db-shm
+*.db-wal
+
+# OS generated
+Thumbs.db
+Desktop.ini
+.DS_Store
